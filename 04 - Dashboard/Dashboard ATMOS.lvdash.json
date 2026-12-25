@@ -1,0 +1,294 @@
+{
+  "datasets": [
+    {
+      "name": "f50fb7e1",
+      "displayName": "perfil_sazonal_mensal",
+      "config": {
+        "version": "1.1",
+        "source": "atmos.gold.perfil_sazonal_mensal",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          },
+          {
+            "name": "cidade_normalizada",
+            "expr": "INITCAP(LOWER(TRIM(cidade)))",
+            "displayName": "Cidade"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "b2e71f9e",
+      "displayName": "Untitled page",
+      "layout": [
+        {
+          "widget": {
+            "name": "27479625",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f50fb7e1",
+                  "fields": [
+                    {
+                      "name": "max(timestamp_processamento)",
+                      "expression": "MAX(`timestamp_processamento`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Última atualização"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(timestamp_processamento)",
+                  "format": {
+                    "type": "date-time",
+                    "date": "year-month-day",
+                    "time": "none"
+                  },
+                  "displayName": "Última atualização"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 0,
+            "width": 3,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "20308cb4",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f50fb7e1",
+                  "fields": [
+                    {
+                      "name": "cidade_normalizada",
+                      "expression": "`cidade_normalizada`"
+                    },
+                    {
+                      "name": "ano",
+                      "expression": "`ano`"
+                    },
+                    {
+                      "name": "avg(precipitacao_total_mm)",
+                      "expression": "AVG(`precipitacao_total_mm`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Média de precipitação por ano e cidade",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "ano",
+                  "displayName": "Ano",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(precipitacao_total_mm)",
+                  "displayName": "Média de precipitação (mm)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "cidade_normalizada",
+                  "displayName": "Cidade",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 12,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "7116d838",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f50fb7e1",
+                  "fields": [
+                    {
+                      "name": "cidade_normalizada",
+                      "expression": "`cidade_normalizada`"
+                    },
+                    {
+                      "name": "ano",
+                      "expression": "`ano`"
+                    },
+                    {
+                      "name": "mes",
+                      "expression": "`mes`"
+                    },
+                    {
+                      "name": "avg(temperatura_media_c)",
+                      "expression": "AVG(`temperatura_media_c`)"
+                    }
+                  ],
+                  "cubeGroupingSets": {
+                    "sets": [
+                      {
+                        "fieldNames": [
+                          "cidade_normalizada",
+                          "ano"
+                        ]
+                      },
+                      {
+                        "fieldNames": [
+                          "mes"
+                        ]
+                      }
+                    ]
+                  },
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`cidade_normalizada`"
+                    },
+                    {
+                      "direction": "ASC",
+                      "expression": "`ano`"
+                    },
+                    {
+                      "direction": "ASC",
+                      "expression": "`mes`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Média de temperatura por cidade, ano e mês",
+                  "fields": []
+                }
+              },
+              "version": 4,
+              "widgetType": "pivot",
+              "encodings": {
+                "rows": {
+                  "fields": [
+                    {
+                      "fieldName": "cidade_normalizada",
+                      "displayName": "Cidade",
+                      "scale": {
+                        "type": "categorical"
+                      }
+                    },
+                    {
+                      "fieldName": "ano",
+                      "displayName": "Ano",
+                      "scale": {
+                        "type": "categorical",
+                        "sort": {
+                          "by": "natural-order"
+                        }
+                      }
+                    }
+                  ],
+                  "headerTotalWidth": 200
+                },
+                "columns": {
+                  "fields": [
+                    {
+                      "fieldName": "mes",
+                      "displayName": "Mês",
+                      "scale": {
+                        "type": "categorical",
+                        "sort": {
+                          "by": "natural-order"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "cells": {
+                  "displayAs": "rows",
+                  "fields": [
+                    {
+                      "fieldName": "avg(temperatura_media_c)",
+                      "cellType": "text",
+                      "displayName": "Temperatura média (°C)"
+                    }
+                  ]
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 12,
+            "height": 7
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
